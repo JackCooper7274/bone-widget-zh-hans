@@ -17,10 +17,21 @@ https://jackcooper7274.github.io/bone-widget-zh-hans/index.json
 - **中英文随界面自动切换**：Blender 设为简体中文时自动生效，切回英文看教程时自动恢复原版界面。
 - **不污染其他界面**：不覆盖 Blender 官方已内置的通用中文词典，避免影响 Blender 其他区域的翻译。
 
-### 兼容性与前置要求
+---
 
-- **Blender 版本**：4.2 LTS 及以上（已在 Blender 5.2 LTS / 5.3 实测通过）。
-- **前置插件**：需先在官方扩展平台安装原版 **[Bone Widget](https://extensions.blender.org/add-ons/bone-widget/)**（当前适配 **v2.4.0**）。
+## 版本适配与测试说明
+
+> **注意：本扩展目前仅在 Blender 5.2 LTS 与 Blender 5.3 版本上进行过实机测试。**
+
+| 项目 | 版本 | 适配状态 | 说明 |
+|---|---|---|---|
+| **Blender** | **5.2 LTS / 5.3** | ✅ 已实机测试通过 | 扩展安装、远程源同步及全部词条均已实测验证 |
+| **Blender** | **4.2 LTS ~ 5.1** | ⚠️ 理论兼容（未实测） | 符合 Blender 4.2+ 扩展规范与 `zh_HANS` 翻译机制，但未在这些版本上逐一测试 |
+| **Blender** | **4.1 及更早版本** | ❌ 不支持 | 不支持新版 Extension 扩展包格式 |
+| **Bone Widget（前置插件）** | **v2.4.0** | ✅ 完整适配 | 需先在官方扩展平台安装原版 [Bone Widget](https://extensions.blender.org/add-ons/bone-widget/) |
+| **Bone Widget（其他版本）** | **非 v2.4.0** | ⚠️ 部分适配 | 通用功能可正常汉化，新版新增或改动的词条可能暂未覆盖 |
+
+如果在其他 Blender 版本或新版 Bone Widget 上发现漏翻、错位或安装异常，欢迎提交 Issue 反馈。
 
 ---
 
