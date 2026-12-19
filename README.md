@@ -2,59 +2,90 @@
 
 为 Blender 热门绑骨插件 **[Bone Widget](https://extensions.blender.org/add-ons/bone-widget/)**（[waylow/boneWidget](https://github.com/waylow/boneWidget)）制作的**独立简体中文汉化扩展**。
 
-- **不修改原插件源码**：通过 Blender 官方 `bpy.app.translations` 接口注册独立翻译词典，官方更新 Bone Widget 不会覆盖汉化。
-- **随界面语言自动切换**：Blender 设为简体中文时生效，切回英文时自动恢复原版界面。
-- **不覆盖官方通用词典**：尊重 Blender 5.x 原生 `zh_HANS` 词典，避免影响 Blender 其他界面的翻译。
-- **当前适配版本**：Bone Widget **v2.4.0**（支持 Blender 4.2 LTS 及以上，已在 Blender 5.2 / 5.3 实测通过）。
+### 远程扩展源地址（直接复制填进 Blender）
+
+```text
+https://jackcooper7274.github.io/bone-widget-zh-hans/index.json
+```
+
+> 网页浏览与拖拽安装入口：<https://jackcooper7274.github.io/bone-widget-zh-hans/>
+
+### 特点
+
+- **不修改原插件源码**：通过 Blender 官方 `bpy.app.translations` 接口注册独立词典，官方更新 Bone Widget 不会覆盖汉化。
+- **支持 Blender 内一键在线更新**：添加本仓库远程扩展源后，有新版译文时直接在 Blender 内点「更新」即可。
+- **中英文随界面自动切换**：Blender 设为简体中文时自动生效，切回英文看教程时自动恢复原版界面。
+- **不污染其他界面**：不覆盖 Blender 官方已内置的通用中文词典，避免影响 Blender 其他区域的翻译。
+
+### 兼容性与前置要求
+
+- **Blender 版本**：4.2 LTS 及以上（已在 Blender 5.2 LTS / 5.3 实测通过）。
+- **前置插件**：需先在官方扩展平台安装原版 **[Bone Widget](https://extensions.blender.org/add-ons/bone-widget/)**（当前适配 **v2.4.0**）。
 
 ---
 
-## 安装方式
+## 安装指南
 
-### 方式一：添加远程扩展源（推荐，支持 Blender 内一键更新）
+### 方式一：添加远程扩展源（推荐，可自动检查更新）
 
 1. 打开 Blender，进入 **编辑 > 偏好设置 > 获取扩展**（`Edit > Preferences > Get Extensions`）。
-2. 点击右上角的 **仓库（Repositories）** 下拉菜单，选择 **`+` 添加远程仓库（Add Remote Repository）**。
-3. 在 **URL** 中填入：
+   - 如果尚未启用联网，请先按页面提示勾选 **允许在线访问（Allow Online Access）**。
+2. 点击页面右上角的 **仓库（Repositories）** 下拉按钮，选择 **`+` 添加远程仓库（Add Remote Repository）**。
+3. 在 **URL** 一栏粘贴本仓库的远程扩展源地址：
    ```text
    https://jackcooper7274.github.io/bone-widget-zh-hans/index.json
    ```
-4. 勾选 **检查更新（Check for Updates on Startup）**，点击创建。
-5. 在扩展列表搜索 **Bone Widget 简体中文汉化** 并点击 **安装**。
+4. 勾选 **启动时检查更新（Check for Updates on Startup）**，点击 **创建（Create）**。
+5. 回到扩展列表，搜索 **Bone Widget 简体中文汉化**，点击 **安装（Install）** 即可。
 
-> 请确保 **偏好设置 > 界面 > 翻译** 中已选择 **简体中文**，并勾选 **界面**、**工具提示**（如需汉化报错信息，请一并勾选 **报告**）。
+> **检查界面翻译开关**：进入 **偏好设置 > 界面 > 翻译（Preferences > Interface > Translation）**，确认语言为 **简体中文**，并勾选 **界面（Interface）** 与 **工具提示（Tooltips）**；如需汉化状态栏报错提示，请一并勾选 **报告（Reports）**。
 
-### 方式二：网页拖拽或本地安装
+<details>
+<summary>命令行一键添加并安装（适合熟悉终端的用户）</summary>
 
-直接打开本仓库的 GitHub Pages 页面：
-<https://jackcooper7274.github.io/bone-widget-zh-hans/>
+```bash
+blender --command extension repo-add bone_widget_zh_hans_repo --name "Bone Widget 汉化源" --url "https://jackcooper7274.github.io/bone-widget-zh-hans/index.json"
+blender --command extension install -s -e bone_widget_zh_hans
+```
 
-将页面中的扩展包链接拖进 Blender 窗口，或下载 `.zip` 后通过 **获取扩展 > 右上角下拉箭头 > 从磁盘安装...** 安装即可。
+</details>
+
+### 方式二：网页拖拽安装
+
+直接用浏览器打开 <https://jackcooper7274.github.io/bone-widget-zh-hans/>，把页面里的扩展包链接直接拖进 Blender 窗口确认安装，或下载 `.zip` 后在 **偏好设置 > 获取扩展 > 右上角下拉箭头 > 从磁盘安装...** 中安装。
+
+*(注：通过「从磁盘安装」方式安装的版本不会自动关联远程源检查更新，需要后续自动更新请优先使用方式一。)*
 
 ---
 
-## 以后如何随 Bone Widget 本体更新？（3 步速查）
+## 术语风格与已知限制
+
+- **核心译法**：`Bone Widget` → 骨骼控制器、`Widget` → 控制器、`Widget Library` → 控制器库、`Match Transforms` → 对齐骨骼变换、`Bone Color` / `Color Set` → 骨骼配色 / 配色集（与 Blender 官方术语对齐）。
+- **内置形状名保留英文**：如 `Root 1`、`Gear Complex`、`Arrow Double (curved)`、`Paddle (rounded)` 等保留原名，方便对照国内外绑定教程。
+- **已知技术限制**：少数由原插件在运行时动态拼接的提示文本（例如 `Imported Items: 3`、`Widget - xxx has been added!`）受限于 Blender 外部翻译字典机制，无法在不修改原插件源码的前提下翻译。
+
+---
+
+## 维护指南：如何随 Bone Widget 本体更新？（3 步速查）
 
 当原版 Bone Widget 发布新版本后：
 
 ### 第 1 步：自动扫描新增词条
 
-在本仓库根目录打开终端（PowerShell），运行：
+在本仓库根目录打开 PowerShell，运行：
 
 ```powershell
 python scripts/diff_strings.py
 ```
 
-脚本会自动定位你电脑里最新安装的 `bone_widget` 插件，打印出所有**新增未翻译的词条**（以及已废弃的旧词条）。
+脚本会自动查找本机最新安装的 `bone_widget` 插件和 Blender 官方中文词典，输出所有**新增未翻译的词条**（以及已废弃的旧词条）。
 
 ### 第 2 步：补充译文并升级版本号
 
-1. 打开 `bone_widget_zh_hans/__init__.py`，把新词条和中文译文加到 `ZH` 字典中。
-2. 打开 `bone_widget_zh_hans/blender_manifest.toml`，把 `version` 调高（例如从 `"1.0.0"` 改为 `"1.1.0"`），顺手更新 `tagline` 中的适配版本号。
+1. 打开 `bone_widget_zh_hans/__init__.py`，将新增词条及译文补进 `ZH` 字典。
+2. 打开 `bone_widget_zh_hans/blender_manifest.toml`，递增 `version`（例如 `"1.0.0"` → `"1.1.0"`），并更新 `tagline` 中的适配版本号。
 
 ### 第 3 步：推送到 GitHub 自动发布
-
-在仓库根目录执行：
 
 ```powershell
 git add .
@@ -62,15 +93,10 @@ git commit -m "Update translations for Bone Widget vX.Y.Z"
 git push
 ```
 
-推送后约 1 分钟，GitHub Actions 会自动重新打包并更新 GitHub Pages 远程扩展源。届时打开 Blender，进入 **偏好设置 > 获取扩展** 点击 **检查更新 → 更新** 即可一键升级！
+推送后约 1 分钟，GitHub Actions 会自动重新打包并更新 GitHub Pages 远程扩展源。之后在 Blender 的 **偏好设置 > 获取扩展** 中点击 **检查更新 → 更新** 即可一键升级。
 
 ---
 
-## 说明与限制
-
-- 内置形状名称（如 `Gear Complex`、`Root 1`、`Arrow Double (curved)` 等）默认保留英文。
-- 少数运行时动态拼接的提示文本（例如 `Imported Items: 3`、`Widget - xxx has been added!`）受限于 Blender 翻译字典机制无法在不修改原插件源码的前提下翻译。
-
 ## 许可证
 
-本项目基于 [GNU General Public License v3.0 or later](LICENSE) 开源。本项目为第三方独立翻译扩展，与原版 Bone Widget 开发者无隶属关系。
+本项目基于 [GNU General Public License v3.0 or later](LICENSE) 开源。本项目为第三方独立翻译扩展，与原版 Bone Widget 作者无隶属关系。
