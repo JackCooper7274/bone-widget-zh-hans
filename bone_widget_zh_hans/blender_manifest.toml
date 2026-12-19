@@ -1,0 +1,18 @@
+schema_version = "1.0.0"
+
+id = "bone_widget_zh_hans"
+version = "1.0.0"
+name = "Bone Widget 简体中文汉化"
+tagline = "Bone Widget v2.4.0 独立简体中文汉化扩展"
+maintainer = "JackCooper&BT7274"
+type = "add-on"
+
+website = "https://github.com/JackCooper7274/bone-widget-zh-hans"
+
+tags = ["Rigging", "User Interface"]
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
