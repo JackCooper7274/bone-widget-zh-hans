@@ -1,4 +1,4 @@
-name: Build and Deploy Blender Extension Repository
+name: Validate Blender Extension
 
 on:
   push:
@@ -6,20 +6,14 @@ on:
       - main
     paths:
       - "bone_widget_zh_hans/**"
-      - ".github/workflows/publish.yml"
+      - ".github/workflows/validate.yml"
+  pull_request:
+    paths:
+      - "bone_widget_zh_hans/**"
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
 jobs:
-  build:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -47,35 +41,10 @@ jobs:
           tar -xf /tmp/blender.tar.xz --strip-components=1 -C /tmp/blender-cli
           rm -f /tmp/blender.tar.xz
 
-      - name: Validate and build extension package
+      - name: Validate and test-build extension package
         run: |
           /tmp/blender-cli/blender --command extension validate ./bone_widget_zh_hans
-          mkdir -p ./public
+          mkdir -p ./dist
           /tmp/blender-cli/blender --command extension build \
             --source-dir ./bone_widget_zh_hans \
-            --output-dir ./public
-
-      - name: Generate static repository index
-        run: |
-          /tmp/blender-cli/blender --factory-startup --command extension server-generate \
-            --repo-dir ./public \
-            --html
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./public
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+            --output-dir ./dist

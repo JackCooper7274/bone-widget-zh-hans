@@ -2,18 +2,18 @@
 
 为 Blender 热门绑骨插件 **[Bone Widget](https://extensions.blender.org/add-ons/bone-widget/)**（[waylow/boneWidget](https://github.com/waylow/boneWidget)）制作的**独立简体中文汉化扩展**。
 
-### 远程扩展源地址（直接复制填进 Blender）
+### 远程扩展源地址（个人统一扩展源，直接复制填进 Blender）
 
 ```text
-https://jackcooper7274.github.io/bone-widget-zh-hans/index.json
+https://jackcooper7274.github.io/blender/index.json
 ```
 
-> 网页浏览与拖拽安装入口：<https://jackcooper7274.github.io/bone-widget-zh-hans/>
+> 网页浏览与拖拽安装入口：<https://jackcooper7274.github.io/blender/>（聚合发布自 [JackCooper7274.github.io](https://github.com/JackCooper7274/JackCooper7274.github.io)，只需添加这一个源即可获取我维护的全部 Blender 扩展与后续更新）
 
 ### 特点
 
 - **不修改原插件源码**：通过 Blender 官方 `bpy.app.translations` 接口注册独立词典，官方更新 Bone Widget 不会覆盖汉化。
-- **支持 Blender 内一键在线更新**：添加本仓库远程扩展源后，有新版译文时直接在 Blender 内点「更新」即可。
+- **支持 Blender 内一键在线更新**：添加上方远程扩展源后，有新版译文时直接在 Blender 内点「更新」即可。
 - **中英文随界面自动切换**：Blender 设为简体中文时自动生效，切回英文看教程时自动恢复原版界面。
 - **不污染其他界面**：不覆盖 Blender 官方已内置的通用中文词典，避免影响 Blender 其他区域的翻译。
 
@@ -42,9 +42,9 @@ https://jackcooper7274.github.io/bone-widget-zh-hans/index.json
 1. 打开 Blender，进入 **编辑 > 偏好设置 > 获取扩展**（`Edit > Preferences > Get Extensions`）。
    - 如果尚未启用联网，请先按页面提示勾选 **允许在线访问（Allow Online Access）**。
 2. 点击页面右上角的 **仓库（Repositories）** 下拉按钮，选择 **`+` 添加远程仓库（Add Remote Repository）**。
-3. 在 **URL** 一栏粘贴本仓库的远程扩展源地址：
+3. 在 **URL** 一栏粘贴统一远程扩展源地址：
    ```text
-   https://jackcooper7274.github.io/bone-widget-zh-hans/index.json
+   https://jackcooper7274.github.io/blender/index.json
    ```
 4. 勾选 **启动时检查更新（Check for Updates on Startup）**，点击 **创建（Create）**。
 5. 回到扩展列表，搜索 **Bone Widget 简体中文汉化**，点击 **安装（Install）** 即可。
@@ -55,7 +55,7 @@ https://jackcooper7274.github.io/bone-widget-zh-hans/index.json
 <summary>命令行一键添加并安装（适合熟悉终端的用户）</summary>
 
 ```bash
-blender --command extension repo-add bone_widget_zh_hans_repo --name "Bone Widget 汉化源" --url "https://jackcooper7274.github.io/bone-widget-zh-hans/index.json"
+blender --command extension repo-add jackcooper7274_blender --name "JackCooper 扩展源" --url "https://jackcooper7274.github.io/blender/index.json"
 blender --command extension install -s -e bone_widget_zh_hans
 ```
 
@@ -63,7 +63,7 @@ blender --command extension install -s -e bone_widget_zh_hans
 
 ### 方式二：网页拖拽安装
 
-直接用浏览器打开 <https://jackcooper7274.github.io/bone-widget-zh-hans/>，把页面里的扩展包链接直接拖进 Blender 窗口确认安装，或下载 `.zip` 后在 **偏好设置 > 获取扩展 > 右上角下拉箭头 > 从磁盘安装...** 中安装。
+直接用浏览器打开 <https://jackcooper7274.github.io/blender/>，把页面里的扩展包链接直接拖进 Blender 窗口确认安装，或下载 `.zip` 后在 **偏好设置 > 获取扩展 > 右上角下拉箭头 > 从磁盘安装...** 中安装。
 
 *(注：通过「从磁盘安装」方式安装的版本不会自动关联远程源检查更新，需要后续自动更新请优先使用方式一。)*
 
@@ -96,7 +96,7 @@ python scripts/diff_strings.py
 1. 打开 `bone_widget_zh_hans/__init__.py`，将新增词条及译文补进 `ZH` 字典。
 2. 打开 `bone_widget_zh_hans/blender_manifest.toml`，递增 `version`（例如 `"1.0.0"` → `"1.1.0"`），并更新 `tagline` 中的适配版本号。
 
-### 第 3 步：推送到 GitHub 自动发布
+### 第 3 步：推送并同步总扩展源
 
 ```powershell
 git add .
@@ -104,7 +104,8 @@ git commit -m "Update translations for Bone Widget vX.Y.Z"
 git push
 ```
 
-推送后约 1 分钟，GitHub Actions 会自动重新打包并更新 GitHub Pages 远程扩展源。之后在 Blender 的 **偏好设置 > 获取扩展** 中点击 **检查更新 → 更新** 即可一键升级。
+- 推送后，总扩展源仓库 [JackCooper7274.github.io](https://github.com/JackCooper7274/JackCooper7274.github.io) 会每天自动同步发布。
+- 如需**立刻发布**，打开总扩展源的 **Actions → Build and Deploy Unified Blender Extension Repository → Run workflow** 点击运行，约 1 分钟后即可在 Blender 中点击 **检查更新 → 更新** 一键升级。
 
 ---
 
